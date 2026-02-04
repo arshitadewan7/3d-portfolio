@@ -1,0 +1,107 @@
+/* Color System Application */
+
+/* Folder Material Colors */
+.folder-container {
+  background-color: #3E2723;
+}
+
+.folder-covers {
+  background-color: #3E2723;
+}
+
+.cover-left,
+.cover-right {
+  background-color: #3E2723;
+}
+
+/* Thread Button */
+.thread-button {
+  background-color: #3E2723;
+  border: 2px solid #F4C9D6;
+}
+
+.thread-button:hover {
+  background-color: #3E2723;
+  border-color: #F4C9D6;
+}
+
+/* Document Stack */
+.document-stack {
+  background-color: transparent;
+}
+
+/* Document Paper Tone */
+.document-page {
+  background-color: #F4C9D6;
+}
+
+.document-content {
+  background-color: #F4C9D6;
+}
+
+/* Primary Ink */
+.document-content h3,
+.document-content p {
+  color: #3E2723;
+}
+
+/* Interaction Zone - transparent to maintain paper appearance */
+.top-edge-interaction {
+  background-color: transparent;
+}
+
+/* Hierarchy through color only */
+.document-page.isActive {
+  background-color: #F4C9D6;
+}
+
+.document-page.isBelow {
+  background-color: #F4C9D6;
+  opacity: 0.8;
+}
+
+.document-page.isAbove {
+  background-color: #F4C9D6;
+  opacity: 0.9;
+}
+
+/* Structural depth only - no decorative shadows */
+.folder-container {
+  position: relative;
+}
+
+.folder-covers {
+  position: absolute;
+  z-index: 20;
+}
+
+.document-stack {
+  position: relative;
+  z-index: 10;
+}
+
+.document-page {
+  position: absolute;
+}
+
+/* Thread tension state colors */
+.thread-button.tension {
+  background-color: #3E2723;
+  border-color: #F4C9D6;
+}
+
+.thread-button.relaxed {
+  background-color: #3E2723;
+  border-color: #F4C9D6;
+}
+
+/* Maintaining calm, archival presence */
+* {
+  box-shadow: none;
+  outline: none;
+}
+
+/* Focus states maintain color system */
+.thread-button:focus {
+  border-color: #F4C9D6;
+}

@@ -1,0 +1,133 @@
+/* Final Micro-Polish - Archival Confidence and Subtle Interaction */
+
+/* Cursor Behavior - Contextual and Subtle */
+.thread-button {
+  cursor: pointer;
+}
+
+.top-edge-interaction {
+  cursor: pointer;
+}
+
+.document-page:not(.isActive) .top-edge-interaction {
+  cursor: default;
+}
+
+.thread-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+* {
+  cursor: auto;
+}
+
+/* Hover Nuance - Only Where Interaction Exists */
+.thread-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 8px rgba(62, 39, 35, 0.12),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.08);
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(244, 201, 214, 0.12) 0%, transparent 50%);
+}
+
+.top-edge-interaction:hover {
+  background: linear-gradient(180deg, 
+    rgba(244, 201, 214, 0.08) 0%, 
+    transparent 30%
+  );
+}
+
+/* Micro-movement on document corner lift */
+.document-page.isActive .top-edge-interaction:hover {
+  transform: translateY(-0.5px);
+}
+
+/* Light and Shadow Balance - Neither Flat nor Theatrical */
+.document-page.isActive {
+  box-shadow: 
+    0 6px 12px rgba(62, 39, 35, 0.08),
+    0 3px 6px rgba(62, 39, 35, 0.06),
+    inset 0 1px 0 rgba(244, 201, 214, 0.08);
+}
+
+.document-page.isAbove {
+  box-shadow: 
+    0 3px 6px rgba(62, 39, 35, 0.05),
+    0 1px 2px rgba(62, 39, 35, 0.08),
+    inset 0 1px 0 rgba(244, 201, 214, 0.04);
+}
+
+.document-page.isBelow {
+  box-shadow: 
+    inset 0 2px 4px rgba(62, 39, 35, 0.1),
+    inset 0 1px 2px rgba(62, 39, 35, 0.06);
+}
+
+/* Folder depth with light response */
+.cover-left,
+.cover-right {
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.15),
+    0 0 60px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(244, 201, 214, 0.02);
+}
+
+/* Thread button light variation */
+.thread-button {
+  box-shadow: 
+    0 2px 4px rgba(62, 39, 35, 0.1),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.06),
+    inset 0 1px 0 rgba(244, 201, 214, 0.03);
+}
+
+/* Subtle environmental light on documents */
+.document-page {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(62, 39, 35, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(62, 39, 35, 0.01) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(62, 39, 35, 0.015) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(244, 201, 214, 1) 0%, rgba(244, 201, 214, 0.98) 100%);
+}
+
+/* Focus states - subtle, never jarring */
+.thread-button:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 1px rgba(244, 201, 214, 0.3),
+    0 2px 4px rgba(62, 39, 35, 0.1),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.06);
+}
+
+.top-edge-interaction:focus {
+  outline: none;
+  background: linear-gradient(180deg, 
+    rgba(244, 201, 214, 0.06) 0%, 
+    transparent 25%
+  );
+}
+
+/* Disabled states - archival, not broken */
+.thread-button:disabled {
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(244, 201, 214, 0.05) 0%, transparent 50%);
+  box-shadow: 
+    0 1px 2px rgba(62, 39, 35, 0.04),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.02);
+}
+
+/* Archival confidence through restraint */
+* {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-image 0.2s ease;
+}
+
+/* No playful animations */
+* {
+  animation: none !important;
+}
+
+/* Final balance - everything feels present but calm */
+.folder-container {
+  background: linear-gradient(145deg, rgba(62, 39, 35, 0.99) 0%, rgba(62, 39, 35, 1) 50%, rgba(62, 39, 35, 0.98) 100%);
+}

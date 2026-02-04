@@ -1,0 +1,174 @@
+/* Typography System - Editorial Calm */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon:wght@400;700&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap');
+
+/* Base Typography */
+body {
+  font-family: 'Libre Caslon', serif;
+  color: #3E2723;
+}
+
+/* Document Body Text */
+.document-content p {
+  font-family: 'Libre Caslon', serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3E2723;
+}
+
+/* Headings and Labels */
+.document-content h3,
+.document-content h2,
+.document-content .section-label {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #3E2723;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Anchored headings */
+.document-content h2,
+.document-content h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.document-content h2:first-child,
+.document-content h3:first-child {
+  margin-top: 0;
+}
+
+/* Name/Signature Moments */
+.document-content .name,
+.document-content .signature {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  color: #3E2723;
+}
+
+.document-content .name {
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.document-content .signature {
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+/* Thread Button Label */
+.thread-button .label {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #F4C9D6;
+}
+
+/* Metadata and Supporting Text */
+.document-content .metadata,
+.document-content .supporting {
+  font-family: 'Libre Caslon', serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #3E2723;
+}
+
+/* Readability and Restraint */
+.document-content {
+  font-family: 'Libre Caslon', serif;
+  max-width: none;
+  text-align: left;
+}
+
+/* No decorative elements */
+* {
+  text-shadow: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* Focus states maintain typography */
+button:focus,
+.focusable:focus {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Hierarchy through scale only */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Print-like spacing and rhythm */
+.document-content .name {
+  margin-bottom: 20px;
+}
+
+.document-content .section-label {
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.document-content p {
+  margin-bottom: 14px;
+}
+
+.document-content p:last-child {
+  margin-bottom: 0;
+}
+
+.document-content .metadata {
+  margin-bottom: 6px;
+}
+
+.document-content .metadata:last-child {
+  margin-bottom: 0;
+}
+
+/* Anchored headings - breathing room above, closer to content */
+.document-content h2,
+.document-content h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.document-content h2:first-child,
+.document-content h3:first-child {
+  margin-top: 0;
+}
+
+/* Document container with print-like margins */
+.document-content {
+  font-family: 'Libre Caslon', serif;
+  max-width: none;
+  text-align: left;
+  padding: 60px 40px 50px 60px;
+}
+
+/* Section rhythm */
+.document-section {
+  margin-bottom: 24px;
+}
+
+.document-section:last-child {
+  margin-bottom: 0;
+}
+
+/* Typography sits quietly within materials */
+.document-page {
+  color: #3E2723;
+}
+
+.thread-button {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}

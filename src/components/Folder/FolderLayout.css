@@ -1,0 +1,158 @@
+/* Folder Component Layout and Positioning */
+
+/* Base Layout */
+.folder-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Folder Covers Positioning */
+.folder-covers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.cover-left,
+.cover-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  height: 80vh;
+  backface-visibility: hidden;
+}
+
+.cover-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(244, 201, 214, 0.1);
+}
+
+.cover-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(244, 201, 214, 0.1);
+}
+
+/* Thread Button Positioning */
+.thread-button {
+  position: absolute;
+  bottom: 15%;
+  right: 25%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+}
+
+.thread-button .label {
+  position: absolute;
+  bottom: -25px;
+  white-space: nowrap;
+}
+
+/* Document Stack Positioning */
+.document-stack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  max-width: 600px;
+  height: 70vh;
+  max-height: 800px;
+  z-index: 10;
+}
+
+/* Document Page Positioning */
+.document-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2px;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Document Layering Offsets */
+.document-page:nth-child(1) {
+  transform: translateZ(0px);
+}
+
+.document-page:nth-child(2) {
+  transform: translateZ(-2px);
+}
+
+.document-page:nth-child(3) {
+  transform: translateZ(-4px);
+}
+
+/* Top Edge Interaction Zone */
+.top-edge-interaction {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 60px;
+  z-index: 2;
+}
+
+/* Document Content Layout */
+.document-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .document-stack {
+    width: 85%;
+    height: 75vh;
+  }
+  
+  .thread-button {
+    width: 50px;
+    height: 50px;
+    bottom: 10%;
+    right: 15%;
+  }
+  
+  .cover-left,
+  .cover-right {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .document-stack {
+    width: 90%;
+    height: 80vh;
+  }
+  
+  .document-content {
+    padding: 40px 20px 30px 30px;
+  }
+  
+  .thread-button {
+    width: 45px;
+    height: 45px;
+    bottom: 8%;
+  }
+}

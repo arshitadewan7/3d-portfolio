@@ -1,0 +1,125 @@
+/* Texture and Tactility - Physical Presence Without Distraction */
+
+/* Document Paper Texture */
+.document-page {
+  background-color: #F4C9D6;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(62, 39, 35, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(62, 39, 35, 0.01) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(62, 39, 35, 0.015) 0%, transparent 50%);
+}
+
+/* Very subtle paper grain */
+.document-content {
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(62, 39, 35, 0.003) 2px,
+      rgba(62, 39, 35, 0.003) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(62, 39, 35, 0.002) 2px,
+      rgba(62, 39, 35, 0.002) 4px
+    );
+  mix-blend-mode: multiply;
+}
+
+/* Folder Material Texture */
+.folder-covers,
+.cover-left,
+.cover-right {
+  background-color: #3E2723;
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(244, 201, 214, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 70% 70%, rgba(244, 201, 214, 0.03) 0%, transparent 40%);
+}
+
+/* Minimal Shadow Cues for Stacking */
+.document-page.isBelow {
+  box-shadow: 
+    inset 0 1px 2px rgba(62, 39, 35, 0.08),
+    0 1px 3px rgba(62, 39, 35, 0.06);
+}
+
+.document-page.isAbove {
+  box-shadow: 
+    0 2px 4px rgba(62, 39, 35, 0.04),
+    0 1px 2px rgba(62, 39, 35, 0.08);
+}
+
+.document-page.isActive {
+  box-shadow: 
+    0 4px 8px rgba(62, 39, 35, 0.06),
+    0 2px 4px rgba(62, 39, 35, 0.04);
+}
+
+/* Thread Button Tactility */
+.thread-button {
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(244, 201, 214, 0.1) 0%, transparent 50%);
+  border: 2px solid #F4C9D6;
+  box-shadow: 
+    0 2px 4px rgba(62, 39, 35, 0.08),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.04);
+}
+
+.thread-button:hover {
+  box-shadow: 
+    0 3px 6px rgba(62, 39, 35, 0.1),
+    inset 0 -1px 2px rgba(62, 39, 35, 0.06);
+}
+
+/* Slight Light Variation for Physical Material */
+.folder-container {
+  background-image: 
+    linear-gradient(135deg, rgba(62, 39, 35, 0.98) 0%, rgba(62, 39, 35, 1) 50%, rgba(62, 39, 35, 0.96) 100%);
+}
+
+/* Document Edges - subtle lift indication */
+.document-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(244, 201, 214, 0.1) 20%, 
+    rgba(244, 201, 214, 0.1) 80%, 
+    transparent
+  );
+}
+
+/* Top edge interaction zone - tactile hint */
+.top-edge-interaction {
+  background: linear-gradient(180deg, 
+    rgba(244, 201, 214, 0.05) 0%, 
+    transparent 20%
+  );
+}
+
+/* Physical depth without theatrics */
+.document-stack {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Folder cover depth */
+.cover-left,
+.cover-right {
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.1),
+    0 0 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Restraint - no visible noise, no strong shadows */
+* {
+  filter: none;
+  backdrop-filter: none;
+}
