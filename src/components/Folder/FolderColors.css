@@ -82,6 +82,7 @@
 
 .document-page {
   position: absolute;
+  z-index: 5;
 }
 
 /* Thread tension state colors */

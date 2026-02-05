@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { documentsData, DocumentData } from '../../data/documents';
 import './FolderColors.css';
 import './FolderTypography.css';
 import './FolderTexture.css';
@@ -16,14 +17,14 @@ interface FolderState {
 }
 
 interface FolderContainerProps {
-  totalDocuments?: number;
+  documents?: DocumentData[];
 }
 
-const FolderContainer: React.FC<FolderContainerProps> = ({ totalDocuments = 3 }) => {
+const FolderContainer: React.FC<FolderContainerProps> = ({ documents = documentsData }) => {
   const [state, setState] = useState<FolderState>({
     folderState: 'closed',
     currentPageIndex: 0,
-    totalDocuments,
+    totalDocuments: documents.length,
     threadState: 'idle',
     isTransitioning: false,
     hasSeenInvitation: false,
@@ -83,6 +84,7 @@ const FolderContainer: React.FC<FolderContainerProps> = ({ totalDocuments = 3 })
         folderState={state.folderState}
         currentPageIndex={state.currentPageIndex}
         totalDocuments={state.totalDocuments}
+        documents={documents}
         isTransitioning={state.isTransitioning}
         onPageTurn={handlePageTurn}
       />
@@ -164,7 +166,7 @@ const ThreadButton: React.FC<ThreadButtonProps> = ({
         if (buttonRef.current) {
           timelineRef.current = gsap.timeline({
             onComplete: () => {
-              setState(prev => ({ ...prev, hasSeenInvitation: true }));
+              // Note: hasSeenInvitation is handled by parent component state
               timelineRef.current = null;
             }
           });
@@ -224,6 +226,7 @@ interface DocumentStackProps {
   folderState: 'closed' | 'opening' | 'open';
   currentPageIndex: number;
   totalDocuments: number;
+  documents: DocumentData[];
   isTransitioning: boolean;
   onPageTurn: () => void;
 }
@@ -232,6 +235,7 @@ const DocumentStack: React.FC<DocumentStackProps> = ({
   folderState,
   currentPageIndex,
   totalDocuments,
+  documents,
   isTransitioning,
   onPageTurn,
 }) => {
@@ -239,9 +243,10 @@ const DocumentStack: React.FC<DocumentStackProps> = ({
 
   return (
     <div className="document-stack">
-      {Array.from({ length: totalDocuments }, (_, index) => (
+      {documents.map((document, index) => (
         <DocumentPage
           key={index}
+          documentData={document}
           documentIndex={index}
           isActive={index === currentPageIndex}
           isBelow={index < currentPageIndex}
@@ -255,6 +260,7 @@ const DocumentStack: React.FC<DocumentStackProps> = ({
 };
 
 interface DocumentPageProps {
+  documentData: DocumentData;
   documentIndex: number;
   isActive: boolean;
   isBelow: boolean;
@@ -264,6 +270,7 @@ interface DocumentPageProps {
 }
 
 const DocumentPage: React.FC<DocumentPageProps> = ({
+  documentData,
   documentIndex,
   isActive,
   isBelow,
@@ -320,33 +327,6 @@ const DocumentPage: React.FC<DocumentPageProps> = ({
     }
   }, [isActive]);
 
-  const getDocumentContent = (index: number) => {
-    const documents = [
-      {
-        name: "Alexandra Chen",
-        role: "Creative Director",
-        summary: "Award-winning designer with expertise in brand identity and digital experiences. Led projects for Fortune 500 companies and emerging startups.",
-        context: "Based in San Francisco with a background in fine arts and interactive design."
-      },
-      {
-        name: "Portfolio Introduction",
-        role: "Selected Works 2019-2024",
-        summary: "A curated collection spanning brand identity, web design, and interactive installations. Each project represents thoughtful collaboration and strategic thinking.",
-        context: "Work explores the intersection of technology and human emotion."
-      },
-      {
-        name: "Contact & Availability",
-        role: "Current Opportunities",
-        summary: "Open to select consulting projects and creative partnerships. Particularly interested in brands with strong ethical foundations and innovative visions.",
-        context: "Available for freelance projects starting Q2 2024."
-      }
-    ];
-
-    return documents[index] || documents[0];
-  };
-
-  const content = getDocumentContent(documentIndex);
-
   return (
     <div 
       ref={pageRef}
@@ -365,22 +345,18 @@ const DocumentPage: React.FC<DocumentPageProps> = ({
       />
       
       <div className="document-content">
-        <div className="name">{content.name}</div>
+        <div className="name">{documentData.name}</div>
         
-        <div className="document-section">
-          <div className="section-label">Identity</div>
-          <div className="metadata">{content.role}</div>
-        </div>
-        
-        <div className="document-section">
-          <div className="section-label">Summary</div>
-          <p>{content.summary}</p>
-        </div>
-        
-        <div className="document-section">
-          <div className="section-label">Context</div>
-          <p>{content.context}</p>
-        </div>
+        {documentData.sections.map((section, sectionIndex) => (
+          <div key={sectionIndex} className="document-section">
+            <div className="section-label">{section.label}</div>
+            {section.type === 'metadata' ? (
+              <div className="metadata">{section.content}</div>
+            ) : (
+              <p>{section.content}</p>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
